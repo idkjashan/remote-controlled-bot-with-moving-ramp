@@ -42,7 +42,7 @@ int motorSpeed = 200;
 
 #define RAMP_DOWN_POS 90 // The lowest angle the ramp can go
 
-#define RAMP_UP_POS   10 // The highest angle the ramp can go
+#define RAMP_UP_POS   10 // The highest angle the ramp can go
 
 
 
@@ -84,35 +84,35 @@ const char index_html[] PROGMEM = R"rawliteral(
 
 <style>
 
-  body { font-family: Arial, sans-serif; text-align: center; background: #222; color: white; -webkit-user-select: none; user-select: none; }
+  body { font-family: Arial, sans-serif; text-align: center; background: #222; color: white; -webkit-user-select: none; user-select: none; }
 
-  .btn { background: #3498db; border: none; color: white; padding: 20px;
+  .btn { background: #3498db; border: none; color: white; padding: 20px;
 
-         font-size: 24px; border-radius: 10px; width: 100px; margin: 10px; cursor: pointer; }
+         font-size: 24px; border-radius: 10px; width: 100px; margin: 10px; cursor: pointer; }
 
-  .btn-ramp { width: 130px; background: #27ae60; }
+  .btn-ramp { width: 130px; background: #27ae60; }
 
-  .btn:active, .btn-ramp:active { transform: scale(0.95); } /* Visual feedback on press */
+  .btn:active, .btn-ramp:active { transform: scale(0.95); } /* Visual feedback on press */
 
-  #stop-btn { background: #e74c3c; }
+  #stop-btn { background: #e74c3c; }
 
-  .grid-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; max-width: 360px; margin: auto; padding-top: 20px;}
+  .grid-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; max-width: 360px; margin: auto; padding-top: 20px;}
 
-  .grid-item { display: flex; justify-content: center; align-items: center; }
+  .grid-item { display: flex; justify-content: center; align-items: center; }
 
-  #fwd { grid-column: 2; grid-row: 1; }
+  #fwd { grid-column: 2; grid-row: 1; }
 
-  #left { grid-column: 1; grid-row: 2; }
+  #left { grid-column: 1; grid-row: 2; }
 
-  #stop { grid-column: 2; grid-row: 2; }
+  #stop { grid-column: 2; grid-row: 2; }
 
-  #right { grid-column: 3; grid-row: 2; }
+  #right { grid-column: 3; grid-row: 2; }
 
-  #back { grid-column: 2; grid-row: 3; }
+  #back { grid-column: 2; grid-row: 3; }
 
-  .controls-container { max-width: 360px; margin: 20px auto; }
+  .controls-container { max-width: 360px; margin: 20px auto; }
 
-  input[type=range] { width: 80%; }
+  input[type=range] { width: 80%; }
 
 </style>
 
@@ -122,25 +122,15 @@ const char index_html[] PROGMEM = R"rawliteral(
 
 <div class="grid-container">
 
-  <div id="fwd" class="grid-item"><button class="btn" onmousedown="sendCommand('F')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('F')" ontouchend="sendCommand('S')">w</button></div>
+  <div id="fwd" class="grid-item"><button class="btn" onmousedown="sendCommand('F')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('F')" ontouchend="sendCommand('S')">w</button></div>
 
-  <div id="left" class="grid-item"><button class="btn" onmousedown="sendCommand('L')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('L')" ontouchend="sendCommand('S')">a</button></div>
+  <div id="left" class="grid-item"><button class="btn" onmousedown="sendCommand('L')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('L')" ontouchend="sendCommand('S')">a</button></div>
 
-  <div id="stop" class="grid-item"><button class="btn" id="stop-btn" onclick="sendCommand('S')">STOP</button></div>
+  <div id="stop" class="grid-item"><button class="btn" id="stop-btn" onclick="sendCommand('S')">STOP</button></div>
 
-  <div id="right" class="grid-item"><button class="btn" onmousedown="sendCommand('R')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('R')" ontouchend="sendCommand('S')">d</button></div>
+  <div id="right" class="grid-item"><button class="btn" onmousedown="sendCommand('R')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('R')" ontouchend="sendCommand('S')">d</button></div>
 
-  <div id="back" class="grid-item"><button class="btn" onmousedown="sendCommand('B')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('B')" ontouchend="sendCommand('S')">s</button></div>
-
-</div>
-
-
-
-<div class="controls-container">
-
-  <button class="btn btn-ramp" onmousedown="sendCommand('U')" onmouseup="sendCommand('H')" ontouchstart="sendCommand('U')" ontouchend="sendCommand('H')">Ramp Up</button>
-
-  <button class="btn btn-ramp" onmousedown="sendCommand('D')" onmouseup="sendCommand('H')" ontouchstart="sendCommand('D')" ontouchend="sendCommand('H')">Ramp Down</button>
+  <div id="back" class="grid-item"><button class="btn" onmousedown="sendCommand('B')" onmouseup="sendCommand('S')" ontouchstart="sendCommand('B')" ontouchend="sendCommand('S')">s</button></div>
 
 </div>
 
@@ -148,9 +138,19 @@ const char index_html[] PROGMEM = R"rawliteral(
 
 <div class="controls-container">
 
-  <p>Speed: <span id="speedVal">200</span></p>
+  <button class="btn btn-ramp" onmousedown="sendCommand('U')" onmouseup="sendCommand('H')" ontouchstart="sendCommand('U')" ontouchend="sendCommand('H')">Ramp Up</button>
 
-  <input type="range" min="100" max="255" value="200" id="speedSlider" onchange="setSpeed(this.value)">
+  <button class="btn btn-ramp" onmousedown="sendCommand('D')" onmouseup="sendCommand('H')" ontouchstart="sendCommand('D')" ontouchend="sendCommand('H')">Ramp Down</button>
+
+</div>
+
+
+
+<div class="controls-container">
+
+  <p>Speed: <span id="speedVal">200</span></p>
+
+  <input type="range" min="100" max="255" value="200" id="speedSlider" onchange="setSpeed(this.value)">
 
 </div>
 
@@ -160,9 +160,9 @@ function sendCommand(cmd) { fetch('/action?cmd=' + cmd); }
 
 function setSpeed(val) {
 
-  document.getElementById('speedVal').innerText = val;
+  document.getElementById('speedVal').innerText = val;
 
-  fetch('/speed?val=' + val);
+  fetch('/speed?val=' + val);
 
 }
 
@@ -180,17 +180,17 @@ function setSpeed(val) {
 
 void Fwd() {
 
-  analogWrite(ENA, motorSpeed);
+  analogWrite(ENA, motorSpeed);
 
-  analogWrite(ENB, motorSpeed);
+  analogWrite(ENB, motorSpeed);
 
-  digitalWrite(left1, HIGH);
+  digitalWrite(left1, HIGH);
 
-  digitalWrite(left2, LOW);
+  digitalWrite(left2, LOW);
 
-  digitalWrite(right1, HIGH);
+  digitalWrite(right1, HIGH);
 
-  digitalWrite(right2, LOW);
+  digitalWrite(right2, LOW);
 
 }
 
@@ -198,17 +198,17 @@ void Fwd() {
 
 void Backwd() {
 
-  analogWrite(ENA, motorSpeed);
+  analogWrite(ENA, motorSpeed);
 
-  analogWrite(ENB, motorSpeed);
+  analogWrite(ENB, motorSpeed);
 
-  digitalWrite(left1, LOW);
+  digitalWrite(left1, LOW);
 
-  digitalWrite(left2, HIGH);
+  digitalWrite(left2, HIGH);
 
-  digitalWrite(right1, LOW);
+  digitalWrite(right1, LOW);
 
-  digitalWrite(right2, HIGH);
+  digitalWrite(right2, HIGH);
 
 }
 
@@ -216,17 +216,17 @@ void Backwd() {
 
 void Left() {
 
-  analogWrite(ENA, motorSpeed);
+  analogWrite(ENA, motorSpeed);
 
-  analogWrite(ENB, motorSpeed);
+  analogWrite(ENB, motorSpeed);
 
-  digitalWrite(left1, LOW);
+  digitalWrite(left1, LOW);
 
-  digitalWrite(left2, HIGH);
+  digitalWrite(left2, HIGH);
 
-  digitalWrite(right1, HIGH);
+  digitalWrite(right1, HIGH);
 
-  digitalWrite(right2, LOW);
+  digitalWrite(right2, LOW);
 
 }
 
@@ -234,17 +234,17 @@ void Left() {
 
 void Right() {
 
-  analogWrite(ENA, motorSpeed);
+  analogWrite(ENA, motorSpeed);
 
-  analogWrite(ENB, motorSpeed);
+  analogWrite(ENB, motorSpeed);
 
-  digitalWrite(left1, HIGH);
+  digitalWrite(left1, HIGH);
 
-  digitalWrite(left2, LOW);
+  digitalWrite(left2, LOW);
 
-  digitalWrite(right1, LOW);
+  digitalWrite(right1, LOW);
 
-  digitalWrite(right2, HIGH);
+  digitalWrite(right2, HIGH);
 
 }
 
@@ -252,17 +252,17 @@ void Right() {
 
 void Stop() {
 
-  digitalWrite(left1, LOW);
+  digitalWrite(left1, LOW);
 
-  digitalWrite(left2, LOW);
+  digitalWrite(left2, LOW);
 
-  digitalWrite(right1, LOW);
+  digitalWrite(right1, LOW);
 
-  digitalWrite(right2, LOW);
+  digitalWrite(right2, LOW);
 
-  analogWrite(ENA, 0);
+  analogWrite(ENA, 0);
 
-  analogWrite(ENB, 0);
+  analogWrite(ENB, 0);
 
 }
 
@@ -270,43 +270,43 @@ void Stop() {
 
 void updateRamp() {
 
-  // Only check for updates every rampUpdateInterval milliseconds
+  // Only check for updates every rampUpdateInterval milliseconds
 
-  if (millis() - lastRampUpdateTime > rampUpdateInterval) {
+  if (millis() - lastRampUpdateTime > rampUpdateInterval) {
 
-    lastRampUpdateTime = millis();
+    lastRampUpdateTime = millis();
 
-    bool angleChanged = false;
-
-
-
-    if (currentRampState == RAMP_MOVING_UP && currentRampAngle > RAMP_UP_POS) {
-
-      currentRampAngle--; // Move one step up
-
-      angleChanged = true;
-
-    } else if (currentRampState == RAMP_MOVING_DOWN && currentRampAngle < RAMP_DOWN_POS) {
-
-      currentRampAngle++; // Move one step down
-
-      angleChanged = true;
-
-    }
+    bool angleChanged = false;
 
 
 
-    // Only write to the servos if the angle has actually changed
+    if (currentRampState == RAMP_MOVING_UP && currentRampAngle > RAMP_UP_POS) {
 
-    if (angleChanged) {
+      currentRampAngle--; // Move one step up
 
-      rampServoLeft.write(currentRampAngle);
+      angleChanged = true;
 
-      rampServoRight.write(180 - currentRampAngle);
+    } else if (currentRampState == RAMP_MOVING_DOWN && currentRampAngle < RAMP_DOWN_POS) {
 
-    }
+      currentRampAngle++; // Move one step down
 
-  }
+      angleChanged = true;
+
+    }
+
+
+
+    // Only write to the servos if the angle has actually changed
+
+    if (angleChanged) {
+
+      rampServoLeft.write(currentRampAngle);
+
+      rampServoRight.write(180 - currentRampAngle);
+
+    }
+
+  }
 
 }
 
@@ -316,7 +316,7 @@ void updateRamp() {
 
 void handleRoot() {
 
-  server.send(200, "text/html", index_html);
+  server.send(200, "text/html", index_html);
 
 }
 
@@ -324,31 +324,31 @@ void handleRoot() {
 
 void handleAction() {
 
-  String cmd = server.arg("cmd");
+  String cmd = server.arg("cmd");
 
-  Serial.println("Command received: " + cmd);
+  Serial.println("Command received: " + cmd);
 
 
 
-  if (cmd == "F") Fwd();
+  if (cmd == "F") Fwd();
 
-  else if (cmd == "B") Backwd();
+  else if (cmd == "B") Backwd();
 
-  else if (cmd == "L") Left();
+  else if (cmd == "L") Left();
 
-  else if (cmd == "R") Right();
+  else if (cmd == "R") Right();
 
-  else if (cmd == "S") Stop();
+  else if (cmd == "S") Stop();
 
-  else if (cmd == "U") currentRampState = RAMP_MOVING_UP;
+  else if (cmd == "U") currentRampState = RAMP_MOVING_UP;
 
-  else if (cmd == "D") currentRampState = RAMP_MOVING_DOWN;
+  else if (cmd == "D") currentRampState = RAMP_MOVING_DOWN;
 
-  else if (cmd == "H") currentRampState = RAMP_STOPPED;
+  else if (cmd == "H") currentRampState = RAMP_STOPPED;
 
-  
+  
 
-  server.send(200, "text/plain", "OK");
+  server.send(200, "text/plain", "OK");
 
 }
 
@@ -356,17 +356,17 @@ void handleAction() {
 
 void handleSpeed() {
 
-  if (server.hasArg("val")) {
+  if (server.hasArg("val")) {
 
-    motorSpeed = server.arg("val").toInt();
+    motorSpeed = server.arg("val").toInt();
 
-    motorSpeed = constrain(motorSpeed, 0, 255);
+    motorSpeed = constrain(motorSpeed, 0, 255);
 
-    Serial.println("Speed set to: " + String(motorSpeed));
+    Serial.println("Speed set to: " + String(motorSpeed));
 
-  }
+  }
 
-  server.send(200, "text/plain", "OK");
+  server.send(200, "text/plain", "OK");
 
 }
 
@@ -374,7 +374,7 @@ void handleSpeed() {
 
 void handleNotFound() {
 
-  server.send(404, "text/plain", "Not found");
+  server.send(404, "text/plain", "Not found");
 
 }
 
@@ -384,73 +384,73 @@ void handleNotFound() {
 
 void setup() {
 
-  Serial.begin(115200);
+  Serial.begin(115200);
 
 
 
-  pinMode(ENA, OUTPUT);
+  pinMode(ENA, OUTPUT);
 
-  pinMode(ENB, OUTPUT);
+  pinMode(ENB, OUTPUT);
 
-  pinMode(left1, OUTPUT);
+  pinMode(left1, OUTPUT);
 
-  pinMode(left2, OUTPUT);
+  pinMode(left2, OUTPUT);
 
-  pinMode(right1, OUTPUT);
+  pinMode(right1, OUTPUT);
 
-  pinMode(right2, OUTPUT);
+  pinMode(right2, OUTPUT);
 
-  pinMode(LED_PIN, OUTPUT);
-
-
-
-  // Attach servos and set initial position
-
-  rampServoLeft.attach(SERVO_PIN_LEFT);
-
-  rampServoRight.attach(SERVO_PIN_RIGHT);
-
-  rampServoLeft.write(currentRampAngle);
-
-  rampServoRight.write(180 - currentRampAngle);
+  pinMode(LED_PIN, OUTPUT);
 
 
 
-  analogWriteRange(255);
+  // Attach servos and set initial position
 
-  Stop();
+  rampServoLeft.attach(SERVO_PIN_LEFT);
 
+  rampServoRight.attach(SERVO_PIN_RIGHT);
 
+  rampServoLeft.write(currentRampAngle);
 
-  Serial.println("\nStarting Wi-Fi AP...");
-
-  WiFi.softAP(ssid, password);
-
-
-
-  IPAddress myIP = WiFi.softAPIP();
-
-  Serial.print("AP IP address: ");
-
-  Serial.println(myIP);
-
-  digitalWrite(LED_PIN, LOW);
+  rampServoRight.write(180 - currentRampAngle);
 
 
 
-  server.on("/", HTTP_GET, handleRoot);
+  analogWriteRange(255);
 
-  server.on("/action", HTTP_GET, handleAction);
-
-  server.on("/speed", HTTP_GET, handleSpeed);
-
-  server.onNotFound(handleNotFound);
+  Stop();
 
 
 
-  server.begin();
+  Serial.println("\nStarting Wi-Fi AP...");
 
-  Serial.println("Web server started.");
+  WiFi.softAP(ssid, password);
+
+
+
+  IPAddress myIP = WiFi.softAPIP();
+
+  Serial.print("AP IP address: ");
+
+  Serial.println(myIP);
+
+  digitalWrite(LED_PIN, LOW);
+
+
+
+  server.on("/", HTTP_GET, handleRoot);
+
+  server.on("/action", HTTP_GET, handleAction);
+
+  server.on("/speed", HTTP_GET, handleSpeed);
+
+  server.onNotFound(handleNotFound);
+
+
+
+  server.begin();
+
+  Serial.println("Web server started.");
 
 }
 
@@ -460,8 +460,8 @@ void setup() {
 
 void loop() {
 
-  server.handleClient();
+  server.handleClient();
 
-  updateRamp();
+  updateRamp();
 
 }

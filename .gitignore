@@ -1,0 +1,11 @@
+# Arduino / ESP8266 build artifacts
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+.vscode/
+.DS_Store
+Thumbs.db
